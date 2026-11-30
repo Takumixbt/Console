@@ -3,14 +3,14 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "hermes-arcade"
-version = "3.0.0"
-description = "Hermes Arcade: chess, a kart racer and Chrome's dino inside the Hermes terminal."
+name = "console"
+version = "3.1.0"
+description = "Console: chess, a kart racer and Chrome's dino in your terminal, multi-harness."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Takumi" }]
-keywords = ["chess", "kart", "terminal", "tui", "sixel", "hermes", "stockfish", "chrome-dino", "arcade"]
+keywords = ["chess", "kart", "terminal", "tui", "sixel", "hermes", "claude-code", "codex", "opencode", "multi-harness", "stockfish", "chrome-dino", "arcade"]
 classifiers = [
     "Environment :: Console",
     "License :: OSI Approved :: MIT License",
@@ -23,10 +23,10 @@ dependencies = []
 dev = ["pytest>=7.0", "pillow"]
 
 [project.scripts]
-hermes-arcade = "console.cli:main"
+console = "console.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/Takumixbt/Hermes-Arcade"
+Homepage = "https://github.com/Takumixbt/Console"
 
 [tool.setuptools.packages.find]
 include = ["console", "console.*"]

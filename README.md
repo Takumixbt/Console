@@ -1,6 +1,9 @@
-# Hermes Arcade
+# Console
 
-Three games inside the terminal Hermes already runs in:
+An agent-powered terminal arcade: chess, a kart racer and Chrome's dino, inside
+Hermes or standalone. Chess plays against **Claude Code**, **Codex**,
+**OpenCode** or **Hermes** using the models available to your signed-in
+account, plus the built-in engine and Stockfish.
 
 - **Chess** against the model Hermes is running, the built-in engine, or
   Stockfish. The standalone `console` CLI can also use an installed agent CLI
@@ -8,29 +11,31 @@ Three games inside the terminal Hermes already runs in:
 - **Kart**, a side-view racer with three rivals, boost pads, oil slicks, coins,
   slipstream, a drift charge, checkpoint gates and three times of day. Race it
   yourself, or let a model write the controller and score it.
-- **Dino**, Chrome's offline runner wearing the Hermes cap, hidden as an easter
-  egg.
+- **Dino**, Chrome's offline runner, hidden as an easter egg.
 
-![Hermes Arcade: chess, kart and the dino](docs/arcade.gif)
+![Chess in Console](docs/console-chess.gif)
 
-[45-second demo, sound on](docs/demo-45s.mp4)
+![Dino in Console](docs/console-dino.gif)
 
 `/console` opens the arcade. `Esc` returns to Hermes exactly where you left it.
 
 ## Install
 
 ```bash
-hermes plugins install Takumixbt/Hermes-Arcade --enable
+hermes plugins install Takumixbt/Console --enable
 ```
 
 Restart Hermes. `/help` lists `/console` and `/race`.
+
+The plugin's internal slug remains `hermes-arcade-tui` so existing installs and
+the Hermes catalog keep working.
 
 From a checkout, a directory junction is enough on Windows (no admin rights):
 
 ```powershell
 $dst = "$env:LOCALAPPDATA\hermes\plugins\hermes-arcade-tui"
 New-Item -ItemType Directory -Force -Path (Split-Path $dst) | Out-Null
-cmd /c mklink /J "$dst" "C:\path\to\Hermes-Arcade"
+cmd /c mklink /J "$dst" "C:\path\to\Console"
 hermes plugins enable hermes-arcade-tui
 ```
 
@@ -63,7 +68,7 @@ def act(state):
 engine runs that controller at 60 fps on a fixed seed and reports distance,
 place, time and average speed, so two models can be compared on the same track.
 The controller runs in a child process with a wall-clock cap; a broken policy
-cannot take Hermes down.
+cannot take the host down.
 
 ## Who you play in chess
 
@@ -75,7 +80,7 @@ The opponent menu lists what this machine actually has:
 - **Agent CLIs** found on `PATH` (`claude -p`, `codex exec`, `opencode run`),
   using the login already on the machine
 
-Inside the Hermes window the menu stays on the Hermes model, the engine and
+Inside Hermes the menu stays on the Hermes model, the engine and
 Stockfish. The standalone `console` CLI also lists the agent CLIs and an API
 endpoint.
 
@@ -98,7 +103,7 @@ endpoint.
 ```text
 console/games/chess/    rules, engine, Stockfish and model opponents
 console/games/kart/     physics, rendering, headless policy benchmark
-console/games/dino/     Chrome's trex port and the Hermes sprite sheet
+console/games/dino/     Chrome's trex port and sprite sheet
 console/gfx/            sixel encoder, PNG codec, canvas
 console/hermes_plugin.py  /console, /race
 ```

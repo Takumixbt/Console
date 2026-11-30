@@ -285,7 +285,7 @@ def register(ctx) -> None:
     except Exception:
         pass  # no ctx.state (tests, older Hermes): keep the standalone location
     ACTIVITY.host = "Hermes"
-    description = "Hermes Arcade: chess, kart and the dino in this terminal. Esc returns."
+    description = "Console: chess, kart and the dino in this terminal. Esc returns."
     try:
         ctx.register_command("console", handle_console, description=description, args_hint="[chess|kart|dino|probe]")
     except TypeError:

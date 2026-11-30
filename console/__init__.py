@@ -1,3 +1,3 @@
-"""Console: play chess in your terminal, against a coding agent or an engine. Chrome's dino is included."""
+"""Console: chess, a kart racer and Chrome's dino in your terminal, multi-harness."""
 
-__version__ = "2.1.0"
+__version__ = "3.1.0"

@@ -23,14 +23,14 @@ _KEYCODES = {"space": 32, "up": 38, "down": 40, "enter": 13}
 _INVERT_LUTS: dict[int, bytes] = {}
 
 # The canvas is a grey plane, but Frame carries a palette. Reserve three grey
-# levels for the Hermes cap and bolts so they render in gold without touching
-# the renderer or the sprite colours around them.
-_HERMES_GOLD = {205: (198, 160, 52), 225: (238, 201, 94), 245: (255, 245, 205)}
+# levels for the cap and bolts so they render in gold without touching the
+# renderer or the sprite colours around them.
+_GOLD = {205: (198, 160, 52), 225: (238, 201, 94), 245: (255, 245, 205)}
 
 
 def _palette() -> tuple:
     pal = [(g, g, g) for g in range(256)]
-    for level, rgb in _HERMES_GOLD.items():
+    for level, rgb in _GOLD.items():
         pal[level] = rgb
     return tuple(pal)
 
