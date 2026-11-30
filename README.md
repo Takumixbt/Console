@@ -13,9 +13,7 @@ account, plus the built-in engine and Stockfish.
   yourself, or let a model write the controller and score it.
 - **Dino**, Chrome's offline runner, hidden as an easter egg.
 
-![Chess in Console](docs/console-chess.gif)
-
-![Dino in Console](docs/console-dino.gif)
+![Console: chess, kart and the dino](docs/console-arcade.gif)
 
 `/console` opens the arcade. `Esc` returns to Hermes exactly where you left it.
 
